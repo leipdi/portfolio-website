@@ -315,7 +315,7 @@ export const projects: Project[] = [
       { text: "Zeiten in der Fertigung erfasst", sub: "Daraus die Maschinenkosten der Verfahren berechnet, nebenbei fiktive Personalkosten" },
       { text: "Abschlusspräsentation gehalten", sub: "Für den erkrankten Teamleiter" },
     ],
-    facts: [{ label: "Note", value: "1,2" }],
+    facts: [{ label: "Note", value: "1,7" }],
     tools: ["Infor (ERP)"],
     figure: "ringprojekt",
     steps: [

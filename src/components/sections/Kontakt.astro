@@ -403,7 +403,8 @@ const minuteHand = hand(5 / 60, 13);
       r.addEventListener("change", () => write(r.dataset.subject ?? "", r.dataset.body ?? ""));
 
     if (form) {
-      const submit = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+      const opened = Date.now();
+      const submit =form.querySelector<HTMLButtonElement>("[data-submit]")!;
       body.addEventListener("input", () => {
         written = true;
         clearInterval(timer);
@@ -417,6 +418,11 @@ const minuteHand = hand(5 / 60, 13);
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (form.dataset.state === "sending") return;
+        // shortcut: time trap covers only this JS path (bots posting straight to Web3Forms skip it, the honeypot still catches simple ones), upgrade to Turnstile if spam shows up
+        if (Date.now() - opened < 4000) {
+          status!.textContent = "Bitte nimm dir einen Moment und sende dann nochmal.";
+          return;
+        }
         form.dataset.state = "sending";
         submit.disabled = true;
         status!.textContent = "Wird gesendet …";
